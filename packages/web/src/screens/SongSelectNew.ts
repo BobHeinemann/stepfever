@@ -312,7 +312,7 @@ export class SongSelectScreen implements Screen {
 
 				if (isAbove || isBelow) {
 					selectedSongItem.scrollIntoView({
-						behavior: "smooth",
+						behavior: "instant",
 						block: "nearest",
 					});
 				}
