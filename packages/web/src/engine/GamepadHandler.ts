@@ -23,6 +23,18 @@ export const AXIS_GAMEPAD_CONFIG: GamepadConfig = {
 	select: { type: "button", index: 8 }, // Back/Select button
 };
 
+// Konami RU054 via Mayflash W012 in PC mode.
+// Use digital buttons, not analog axes.
+export const KONAMI_RU054_CONFIG: GamepadConfig = {
+    name: "Konami RU054 (Mayflash W012)",
+    left: { type: "button", index: 15 },
+    down: { type: "button", index: 14 },
+    up: { type: "button", index: 12 },
+    right: { type: "button", index: 13 },
+    menu: { type: "button", index: 7 },
+    select: { type: "button", index: 1 },
+};
+
 export class GamepadHandler {
 	private config: GamepadConfig;
 	private gamepadIndex: number | null = null;

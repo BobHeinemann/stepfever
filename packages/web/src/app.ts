@@ -17,6 +17,7 @@ import { SongSelectScreen } from "./screens/SongSelectNew";
 import { SpeedModSelectScreen } from "./screens/SpeedModSelect";
 import { type MultiplayerConfig, useAppStore } from "./stores/appStore";
 import { usePreferences } from "./stores/preferencesStore";
+import { KONAMI_RU054_CONFIG } from "./engine/GamepadHandler";
 import { applyBackground, loadBackgrounds } from "./utils/background";
 
 /**
@@ -209,8 +210,17 @@ async function init() {
 	// Clear loading screen
 	container.innerHTML = "";
 
-	// Start the app
-	new App(container);
+    // Restore button-only Konami mappings if the saved configuration
+    // is missing or contains noisy analog-axis assignments.
+    const saved = usePreferences.getState().gamepadConfig;
+    if (!saved || [saved.left, saved.down, saved.up, saved.right]
+        .some(mapping => mapping?.type === "axis")) {
+        console.warn("Applying Konami RU054 digital-button configuration");
+        usePreferences.getState().setGamepadConfig(KONAMI_RU054_CONFIG);
+    }
+
+    // Start the app
+    new App(container);
 }
 
 // Initialize when DOM is ready

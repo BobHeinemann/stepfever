@@ -1,5 +1,5 @@
 import { menuAudio } from "../audio/MenuAudio";
-import { AXIS_GAMEPAD_CONFIG, DEFAULT_GAMEPAD_CONFIG, GamepadHandler } from "../engine/GamepadHandler";
+import { AXIS_GAMEPAD_CONFIG, DEFAULT_GAMEPAD_CONFIG, KONAMI_RU054_CONFIG, GamepadHandler } from "../engine/GamepadHandler";
 import type { GamepadConfig, InputMapping } from "../stores/preferencesStore";
 import { usePreferences } from "../stores/preferencesStore";
 import { escapeHtml } from "../utils/html";
@@ -149,6 +149,7 @@ export class GamepadSettingsScreen implements Screen {
 					<button id="btn-learn" class="menu-button" ${!isConnected ? "disabled" : ""}>
 						Learn Mode
 					</button>
+					<button id="btn-preset-konami" class="menu-button">Konami RU054 Preset</button>
 					<button id="btn-preset-dpad" class="menu-button">
 						D-Pad Preset
 					</button>
@@ -316,7 +317,12 @@ export class GamepadSettingsScreen implements Screen {
 			this.startLearnMode();
 		});
 
-		document.getElementById("btn-preset-dpad")?.addEventListener("click", () => {
+		document.getElementById("btn-preset-konami")?.addEventListener("click", () => {
+            menuAudio.playSelect();
+            this.applyPreset(KONAMI_RU054_CONFIG);
+        });
+
+        document.getElementById("btn-preset-dpad")?.addEventListener("click", () => {
 			menuAudio.playSelect();
 			this.applyPreset(DEFAULT_GAMEPAD_CONFIG);
 		});
@@ -401,13 +407,7 @@ export class GamepadSettingsScreen implements Screen {
 			}
 		}
 
-		// Show active axes
-		for (let i = 0; i < gamepad.axes.length; i++) {
-			const val = gamepad.axes[i];
-			if (val !== undefined && Math.abs(val) > 0.3) {
-				pressed.push(`A${i}: ${val.toFixed(2)}`);
-			}
-		}
+		// Display digital button inputs only.
 
 		viz.textContent = pressed.length > 0 ? pressed.join(", ") : "No input";
 
@@ -430,14 +430,7 @@ export class GamepadSettingsScreen implements Screen {
 			}
 		}
 
-		// Check axes
-		for (let i = 0; i < gamepad.axes.length; i++) {
-			const value = gamepad.axes[i];
-			if (value !== undefined && Math.abs(value) > 0.7) {
-				return { type: "axis", index: i, direction: value > 0 ? 1 : -1 };
-			}
-		}
-
+		// Ignore analog axes when learning a button mapping.
 		return null;
 	}
 
