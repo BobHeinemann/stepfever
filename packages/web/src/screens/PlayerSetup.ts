@@ -19,7 +19,7 @@ export class PlayerSetup implements Screen {
 	private playerCount = 2;
 	private selectedPlayerIndex = 0;
 	private selectedControllerIndices: number[] = [0, 1, 2, 3]; // Default to first 4 presets
-	private gamepadAssignments: (number | null)[] = [null, null, null, null]; // Gamepad index per player (null = keyboard-only)
+	private gamepadAssignments: (number | null)[] = [0, 1, null, null]; // Gamepad index per player (null = keyboard-only)
 	private presets: ControllerConfig[];
 	private mode: "player-count" | "controller-selection" = "player-count";
 	private connectedGamepads: number[] = []; // Track connected gamepad indices
