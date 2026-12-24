@@ -43,10 +43,43 @@ export class SongSelectScreen implements Screen {
 	async mount(container: HTMLElement): Promise<void> {
 		this.isMounted = true;
 		this.container = container;
+
 		// Use URL-based mode detection for consistency
 		this.isMultiplayer = isMultiplayerRoute();
+
 		this.loadSongs();
 		if (!this.isMounted) return;
+
+		// Restore the previously played song and difficulty.
+		const { selectedSong, selectedDifficulty } = useAppStore.getState();
+
+		if (selectedSong) {
+			const visibleSongs = this.getVisibleSongs();
+
+			const songIndex = visibleSongs.findIndex(
+				(song) => song.id === selectedSong.id
+			);
+
+			if (songIndex >= 0) {
+				const song = visibleSongs[songIndex];
+
+				if (song) {
+					this.selectedIndex = songIndex;
+
+					const difficultyIndex = song.difficulties.findIndex(
+						(difficulty) =>
+							difficulty.name === selectedDifficulty?.name &&
+							difficulty.chartPath === selectedDifficulty?.chartPath
+					);
+
+					this.selectedDifficultyIndex = Math.max(
+						0,
+						difficultyIndex
+					);
+				}
+			}
+		}
+
 		this.createSearchInput();
 		this.render();
 		this.attachKeyboardListeners();
